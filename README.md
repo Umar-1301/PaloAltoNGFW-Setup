@@ -71,23 +71,11 @@ Troubleshooting note:
   - `tail follow yes mp-log authd.log`
 - Root cause was Bind DN formatting/credentials; once corrected, authentication succeeded
 
-## Key troubleshooting highlights (short)
+## Key troubleshooting highlights
 - GUI not loading: host PC had no IP in the firewall’s management subnet
 - Internal ping issues: ARP worked but ping failed due to management-profile misconfiguration
 - URL filtering “not working”: policy logic was correct but URL filtering required licensing/content activation
 - GlobalProtect auth failed: Bind DN issue confirmed via authd.log; corrected after verifying the account format
-
-## Evidence to capture (optional)
-- Policy hit counts for:
-  - DC Windows Update allow rule
-  - DC general internet deny rule
-  - GlobalProtect portal/gateway allow rule
-- URL filtering logs showing category matches and blocks
-- GlobalProtect logs (successful auth, IP assignment from pool)
-- Screenshot of:
-  - URL category + URL filtering profile
-  - Portal + Gateway config (auth profile + cert)
-  - Tunnel interface + IP pool assignment
 
 ## Improvements (next fast upgrades)
 1) Move LDAP to LDAPS (certificate on DC + Palo Alto LDAPS) for encrypted directory binds
